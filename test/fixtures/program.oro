@@ -1,0 +1,51 @@
+// A program: definitions, headers, blocks, choice, iteration, state.
+use io
+use os
+use result
+
+cap_in = 2^16
+
+set Shape = 'circle(Int) ∪ 'square(Int) ∪ 'none
+set Outcome(T, E) = 'ok(T) ∪ 'err(E) success 'ok relevant
+
+pub fn get(a ∈ Array(Int), i ∈ 0..len(a)-1) (Int) { a[i] }
+
+fn merge(a, b ∈ Array(Int) linear, lo, mid, hi, c) {
+    loop i = lo, j = mid invariant lo <= i {
+        i < mid && j < hi && c(a[j], a[i]) < 0 -> { b[i + (j - mid)] := a[j]; again(i, j + 1) }
+        else -> ()
+    }
+}
+
+pub fn divmod(a ∈ Int, b ∈ 1..) (q ∈ Int, m ∈ 0..b-1)
+    where a >= 0
+    ensure a == q * b + m {
+    (a / b, a mod b)
+}
+
+fn by(t ∈ Array(Int), c ∈ fn(u ∈ Int, v ∈ Int) (Int) pure) (Array(Int)) {
+    n = len(t)
+    var a := array { t[k] : k ∈ 0..n - 1 }
+    var m := map(16)
+    m[3] := 'some(4)
+    p = record { x : 1, y : 2 }
+    p2 = p with { x : 5 }
+    z = zero(Point)
+    assert n >= 0
+    expect 'some(v) = m[3] else abandon("no three")
+    r = sort.by(t, fn(x, y) { x % 10 - y % 10 })
+    s = set { k ∈ 0..n : k mod 2 == 0 }
+    case shape {
+        'circle(r) if r > 0 -> r
+        'square(w) -> w
+        else -> 0
+    }
+}
+
+export fn main() {
+    try data = os.ReadFile("in.txt") {
+        ignore(io.print_int(len(data)))
+    } else {
+        result.'err(e) -> ignore(io.print_string("failed"))
+    }
+}

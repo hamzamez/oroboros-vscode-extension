@@ -1,0 +1,336 @@
+  1 | // j.md §1: each token class, and the places two classes meet.
+      "//"                     punctuation.definition.comment
+      " j.md §1: each token class, and the places two classes meet." comment.line.double-slash
+  2 | use result
+      "use"                    keyword.control.import
+      "result"                 entity.name.namespace
+  3 | use go/encoding/hex as hx
+      "use"                    keyword.control.import
+      "go/encoding/hex"        entity.name.namespace
+      "as"                     keyword.control.import
+      "hx"                     entity.name.namespace
+  4 | 
+  5 | // identifiers: Unicode letters, a final ?, the wildcard, reserved words after a dot
+      "//"                     punctuation.definition.comment
+      " identifiers: Unicode letters, a final ?, the wildcard, reserved words after a dot" comment.line.double-slash
+  6 | fn upper?(c) { c >= 65 && c <= 90 }
+      "fn"                     storage.type.function  [meta.function]
+      "upper?"                 entity.name.function  [meta.function]
+      "("                      punctuation.section.parameters.begin  [meta.function meta.parameters]
+      "c"                      variable.parameter  [meta.function meta.parameters]
+      ")"                      punctuation.section.parameters.end  [meta.function meta.parameters]
+      "{"                      punctuation.section.braces.begin
+      "c"                      variable.other
+      ">="                     keyword.operator.comparison
+      "65"                     constant.numeric.integer.decimal
+      "&&"                     keyword.operator.logical
+      "c"                      variable.other
+      "<="                     keyword.operator.comparison
+      "90"                     constant.numeric.integer.decimal
+      "}"                      punctuation.section.braces.end
+  7 | δ = 3
+      "δ"                      variable.other
+      "="                      keyword.operator.assignment.definition
+      "3"                      constant.numeric.integer.decimal
+  8 | r = java.List.set(xs, _)
+      "r"                      variable.other
+      "="                      keyword.operator.assignment.definition
+      "java"                   variable.other
+      "."                      punctuation.accessor
+      "List"                   entity.name.type
+      "."                      punctuation.accessor
+      "set"                    entity.name.function
+      "("                      punctuation.section.parens.begin
+      "xs"                     variable.other
+      ","                      punctuation.separator.comma
+      "_"                      variable.language.wildcard
+      ")"                      punctuation.section.parens.end
+  9 | 
+ 10 | // numbers: hexadecimal, numerals, ranges whose `.` ends the number
+      "//"                     punctuation.definition.comment
+      " numbers: hexadecimal, numerals, ranges whose `.` ends the number" comment.line.double-slash
+ 11 | crc = 0xEDB88320
+      "crc"                    variable.other
+      "="                      keyword.operator.assignment.definition
+      "0xEDB88320"             constant.numeric.integer.hexadecimal
+ 12 | x = 1.5e-3 + 0.5 + 1e9 + 2^16
+      "x"                      variable.other
+      "="                      keyword.operator.assignment.definition
+      "1.5e-3"                 constant.numeric.decimal
+      "+"                      keyword.operator.arithmetic
+      "0.5"                    constant.numeric.decimal
+      "+"                      keyword.operator.arithmetic
+      "1e9"                    constant.numeric.decimal
+      "+"                      keyword.operator.arithmetic
+      "2"                      constant.numeric.integer.decimal
+      "^"                      keyword.operator.arithmetic
+      "16"                     constant.numeric.integer.decimal
+ 13 | s = 0..n-1
+      "s"                      variable.other
+      "="                      keyword.operator.assignment.definition
+      "0"                      constant.numeric.integer.decimal
+      ".."                     keyword.operator.range
+      "n"                      variable.other
+      "-"                      keyword.operator.arithmetic
+      "1"                      constant.numeric.integer.decimal
+ 14 | t = ..0
+      "t"                      variable.other
+      "="                      keyword.operator.assignment.definition
+      ".."                     keyword.operator.range
+      "0"                      constant.numeric.integer.decimal
+ 15 | 
+ 16 | // strings: the six escapes, an unknown one, no splice outside a host body
+      "//"                     punctuation.definition.comment
+      " strings: the six escapes, an unknown one, no splice outside a host body" comment.line.double-slash
+ 17 | msg = "tab\t nl\n cr\r bs\\ q\" u\u{1F600} ${not_a_splice}"
+      "msg"                    variable.other
+      "="                      keyword.operator.assignment.definition
+      "\""                     punctuation.definition.string.begin
+      "tab"                    string.quoted.double
+      "\\t"                    constant.character.escape
+      " nl"                    string.quoted.double
+      "\\n"                    constant.character.escape
+      " cr"                    string.quoted.double
+      "\\r"                    constant.character.escape
+      " bs"                    string.quoted.double
+      "\\\\"                   constant.character.escape
+      " q"                     string.quoted.double
+      "\\\""                   constant.character.escape
+      " u"                     string.quoted.double
+      "\\u{1F600}"             constant.character.escape
+      " ${not_a_splice}"       string.quoted.double
+      "\""                     punctuation.definition.string.end
+ 18 | bad = "a\q"
+      "bad"                    variable.other
+      "="                      keyword.operator.assignment.definition
+      "\""                     punctuation.definition.string.begin
+      "a"                      string.quoted.double
+      "\\q"                    invalid.illegal.unknown-escape
+      "\""                     punctuation.definition.string.end
+ 19 | 
+ 20 | // tags and primes share the apostrophe
+      "//"                     punctuation.definition.comment
+      " tags and primes share the apostrophe" comment.line.double-slash
+ 21 | o = 'some(v)
+      "o"                      variable.other
+      "="                      keyword.operator.assignment.definition
+      "'"                      punctuation.definition.tag
+      "some"                   constant.other.symbol.tag
+      "("                      punctuation.section.parens.begin
+      "v"                      variable.other
+      ")"                      punctuation.section.parens.end
+ 22 | e = result.'err(e)
+      "e"                      variable.other
+      "="                      keyword.operator.assignment.definition
+      "result"                 variable.other
+      "."                      punctuation.accessor
+      "'"                      punctuation.definition.tag
+      "err"                    constant.other.symbol.tag
+      "("                      punctuation.section.parens.begin
+      "e"                      variable.other
+      ")"                      punctuation.section.parens.end
+ 23 | fn f(n ∈ Nat) (r ∈ Nat) ensure r' >= n { n }
+      "fn"                     storage.type.function  [meta.function]
+      "f"                      entity.name.function  [meta.function]
+      "("                      punctuation.section.parameters.begin  [meta.function meta.parameters]
+      "n"                      variable.parameter  [meta.function meta.parameters]
+      "∈"                      keyword.operator.set  [meta.function meta.parameters]
+      "Nat"                    support.type.builtin  [meta.function meta.parameters]
+      ")"                      punctuation.section.parameters.end  [meta.function meta.parameters]
+      "("                      punctuation.section.parens.begin  [meta.function meta.result]
+      "r"                      variable.parameter  [meta.function meta.result]
+      "∈"                      keyword.operator.set  [meta.function meta.result]
+      "Nat"                    support.type.builtin  [meta.function meta.result]
+      ")"                      punctuation.section.parens.end  [meta.function meta.result]
+      "ensure"                 keyword.other.clause  [meta.function]
+      "r"                      variable.other  [meta.function]
+      "'"                      keyword.operator.prime  [meta.function]
+      ">="                     keyword.operator.comparison  [meta.function]
+      "n"                      variable.other  [meta.function]
+      "{"                      punctuation.section.braces.begin
+      "n"                      variable.other
+      "}"                      punctuation.section.braces.end
+ 24 | 
+ 25 | // quoted names
+      "//"                     punctuation.definition.comment
+      " quoted names"          comment.line.double-slash
+ 26 | g = go.`>=`(a, b)
+      "g"                      variable.other
+      "="                      keyword.operator.assignment.definition
+      "go"                     variable.other
+      "."                      punctuation.accessor
+      "`>=`"                   entity.name.function
+      "("                      punctuation.section.parens.begin
+      "a"                      variable.other
+      ","                      punctuation.separator.comma
+      "b"                      variable.other
+      ")"                      punctuation.section.parens.end
+ 27 | h = `big+`
+      "h"                      variable.other
+      "="                      keyword.operator.assignment.definition
+      "`big+`"                 variable.other.quoted
+ 28 | 
+ 29 | // symbols and their ASCII spellings
+      "//"                     punctuation.definition.comment
+      " symbols and their ASCII spellings" comment.line.double-slash
+ 30 | p = x ∈ S && y ∉ T || !(A ⊆ B) && C ⊂ D
+      "p"                      variable.other
+      "="                      keyword.operator.assignment.definition
+      "x"                      variable.other
+      "∈"                      keyword.operator.set
+      "S"                      entity.name.type
+      "&&"                     keyword.operator.logical
+      "y"                      variable.other
+      "∉"                      keyword.operator.set
+      "T"                      entity.name.type
+      "||"                     keyword.operator.logical
+      "!"                      keyword.operator.logical
+      "("                      punctuation.section.parens.begin
+      "A"                      entity.name.type
+      "⊆"                      keyword.operator.set
+      "B"                      entity.name.type
+      ")"                      punctuation.section.parens.end
+      "&&"                     keyword.operator.logical
+      "C"                      entity.name.type
+      "⊂"                      keyword.operator.set
+      "D"                      entity.name.type
+ 31 | q = x \in S && y \notin T || A \subseteq B && C \subset D
+      "q"                      variable.other
+      "="                      keyword.operator.assignment.definition
+      "x"                      variable.other
+      "\\in"                   keyword.operator.set
+      "S"                      entity.name.type
+      "&&"                     keyword.operator.logical
+      "y"                      variable.other
+      "\\notin"                keyword.operator.set
+      "T"                      entity.name.type
+      "||"                     keyword.operator.logical
+      "A"                      entity.name.type
+      "\\subseteq"             keyword.operator.set
+      "B"                      entity.name.type
+      "&&"                     keyword.operator.logical
+      "C"                      entity.name.type
+      "\\subset"               keyword.operator.set
+      "D"                      entity.name.type
+ 32 | u = A ∪ B ∩ C ∖ D × E
+      "u"                      variable.other
+      "="                      keyword.operator.assignment.definition
+      "A"                      entity.name.type
+      "∪"                      keyword.operator.set
+      "B"                      entity.name.type
+      "∩"                      keyword.operator.set
+      "C"                      entity.name.type
+      "∖"                      keyword.operator.set
+      "D"                      entity.name.type
+      "×"                      keyword.operator.set
+      "E"                      entity.name.type
+ 33 | v = A \cup B \cap C \ D \X E
+      "v"                      variable.other
+      "="                      keyword.operator.assignment.definition
+      "A"                      entity.name.type
+      "\\cup"                  keyword.operator.set
+      "B"                      entity.name.type
+      "\\cap"                  keyword.operator.set
+      "C"                      entity.name.type
+      "\\"                     keyword.operator.set
+      "D"                      entity.name.type
+      "\\X"                    keyword.operator.set
+      "E"                      entity.name.type
+ 34 | w = ∀ i ∈ S : ∃ j ∈ S : i < j ⇒ j > i ⇔ true
+      "w"                      variable.other
+      "="                      keyword.operator.assignment.definition
+      "∀"                      keyword.operator.quantifier
+      "i"                      variable.other
+      "∈"                      keyword.operator.set
+      "S"                      entity.name.type
+      ":"                      punctuation.separator.colon
+      "∃"                      keyword.operator.quantifier
+      "j"                      variable.other
+      "∈"                      keyword.operator.set
+      "S"                      entity.name.type
+      ":"                      punctuation.separator.colon
+      "i"                      variable.other
+      "<"                      keyword.operator.comparison
+      "j"                      variable.other
+      "⇒"                      keyword.operator.logical.implication
+      "j"                      variable.other
+      ">"                      keyword.operator.comparison
+      "i"                      variable.other
+      "⇔"                      keyword.operator.logical.implication
+      "true"                   constant.language.boolean
+ 35 | z = \A i \in S : \E j \in S : i < j => j > i <=> false
+      "z"                      variable.other
+      "="                      keyword.operator.assignment.definition
+      "\\A"                    keyword.operator.quantifier
+      "i"                      variable.other
+      "\\in"                   keyword.operator.set
+      "S"                      entity.name.type
+      ":"                      punctuation.separator.colon
+      "\\E"                    keyword.operator.quantifier
+      "j"                      variable.other
+      "\\in"                   keyword.operator.set
+      "S"                      entity.name.type
+      ":"                      punctuation.separator.colon
+      "i"                      variable.other
+      "<"                      keyword.operator.comparison
+      "j"                      variable.other
+      "=>"                     keyword.operator.logical.implication
+      "j"                      variable.other
+      ">"                      keyword.operator.comparison
+      "i"                      variable.other
+      "<=>"                    keyword.operator.logical.implication
+      "false"                  constant.language.boolean
+ 36 | b = a ⊕ c \oplus d << 2 >> 1 & 3 | ~4
+      "b"                      variable.other
+      "="                      keyword.operator.assignment.definition
+      "a"                      variable.other
+      "⊕"                      keyword.operator.bitwise
+      "c"                      variable.other
+      "\\oplus"                keyword.operator.bitwise
+      "d"                      variable.other
+      "<<"                     keyword.operator.bitwise
+      "2"                      constant.numeric.integer.decimal
+      ">>"                     keyword.operator.bitwise
+      "1"                      constant.numeric.integer.decimal
+      "&"                      keyword.operator.bitwise
+      "3"                      constant.numeric.integer.decimal
+      "|"                      keyword.operator.bitwise
+      "~"                      keyword.operator.bitwise
+      "4"                      constant.numeric.integer.decimal
+ 37 | d = a ÷ b \div c
+      "d"                      variable.other
+      "="                      keyword.operator.assignment.definition
+      "a"                      variable.other
+      "÷"                      keyword.operator.arithmetic
+      "b"                      variable.other
+      "\\div"                  keyword.operator.arithmetic
+      "c"                      variable.other
+ 38 | m = a mod b
+      "m"                      variable.other
+      "="                      keyword.operator.assignment.definition
+      "a"                      variable.other
+      "mod"                    keyword.operator.arithmetic.mod
+      "b"                      variable.other
+ 39 | k = ∅ ∪ \emptyset
+      "k"                      variable.other
+      "="                      keyword.operator.assignment.definition
+      "∅"                      constant.language.empty-set
+      "∪"                      keyword.operator.set
+      "\\emptyset"             constant.language.empty-set
+ 40 | a, b := b, a
+      "a"                      variable.other
+      ","                      punctuation.separator.comma
+      "b"                      variable.other
+      ":="                     keyword.operator.assignment
+      "b"                      variable.other
+      ","                      punctuation.separator.comma
+      "a"                      variable.other
+ 41 | l = f(xs...)
+      "l"                      variable.other
+      "="                      keyword.operator.assignment.definition
+      "f"                      entity.name.function
+      "("                      punctuation.section.parens.begin
+      "xs"                     variable.other
+      "..."                    keyword.operator.spread
+      ")"                      punctuation.section.parens.end
+ 42 | 

@@ -1,0 +1,12 @@
+# Changelog
+
+## 0.1.0 (preview)
+
+The first release, written from the language's specification, `docs/spec/j.md` §1–2, and its lexer.
+
+- Highlighting for programs, libraries and target files: headers, parameters and modes, blocks
+  and state, choice and iteration, sets, formulas, tags and primes, host bodies and their
+  templates, and the model's data.
+- Every mathematical symbol and its TLA+ ASCII spelling highlighted alike.
+- Refused spellings and bidirectional control characters marked.
+- Comments, brackets, auto-closing pairs, indentation, and whole-name word selection.

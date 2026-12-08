@@ -1,0 +1,51 @@
+// A target file: fragments, host bodies, templates, the model's data.
+module go/strconv {
+    use result
+    pub set NumError = host "*strconv.NumError"
+    axiom NumError ⊆ error
+
+    pub fn FormatInt(i ∈ int64, base ∈ Word) (String) pure
+        where 2 <= base && base <= 36 {
+        host expr "strconv.FormatInt(int64(${i}), ${base})" import "strconv"
+    }
+    pub fn AppendBool(dst ∈ Array(0..255) linear, b ∈ Bool) (dst' ∈ Array(0..255) linear) ensure len(dst') > len(dst) {
+        host expr "strconv.AppendBool(${dst}, ${b})" import "strconv"
+    }
+    MaxRune ∈ set { 1114111 } = host "utf8.MaxRune" import "unicode/utf8"
+    pub fn Label() (String) { host stmt "L${#}: $${x} ${r:b}" }
+    pub fn Visit(a ∈ Array(Int), f ∈ fn(x ∈ elems(a)) () ordered calls 0..len(a)) () { host stmt "visit(${a}, ${f})" }
+    pub fn Lookup(m ∈ Map(Int, Int), k ∈ Int) (Option(Int)) { host expr "${m}[${k}]" comma_ok }
+}
+
+provides go io {
+    pub fn print_int(n ∈ Int) () { host stmt "fmt.Println(${n})" import "fmt" }
+}
+
+module windows/fileapi {
+    repr POINT c(x ∈ minwindef.LONG, y) pack(4)
+    repr INITCOMMONCONTROLSEX c(dwSize ∈ minwindef.DWORD = size, dwICC)
+    pub fn CreateFileA(p ∈ String) (r ∈ Option(winnt.HANDLE)) where nulfree(p) {
+        host expr call CreateFileA stdcall lib "kernel32" niche -1
+    }
+    pub fn GetExitCodeProcess(h ∈ winnt.HANDLE) (code ∈ minwindef.DWORD, r ∈ minwindef.BOOL) { host expr call GetExitCodeProcess(h, &code) stdcall lib "kernel32" }
+    pub fn Old(h ∈ winnt.HANDLE) () { host expr call Old(elem(h, 0), null) cdecl jump "a" }
+    spec message(m ∈ UINT, w ∈ WPARAM, l ∈ LPARAM) (Bool)
+    pub set WNDPROC = fn(h ∈ HWND, m ∈ UINT) (r ∈ LRESULT) calls 0..
+}
+
+glue win32
+triple "x86_64-pc-windows-msvc"
+cpu "x86-64-v3"
+fact max_len (a ∈ Array(A)) len(a) <= (2^47-9)
+runtime "__chkstk" lib "ntdll"
+build "cmd /c .\\build.bat"
+artifact "main.exe"
+backend llvm
+repr -2^63..2^63-1 word
+repr 0..2^8-1 host "byte"
+repr error niche host expr "%s == nil"
+repr big limbs
+realize `+` = llvm.add checked lang.add_checked
+structural fold_range `loop` pure
+include `go/io/Reader` `go/io/Writer`
+private fn hidden() { 1 }

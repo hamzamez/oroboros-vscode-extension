@@ -1,0 +1,41 @@
+// j.md §1: each token class, and the places two classes meet.
+use result
+use go/encoding/hex as hx
+
+// identifiers: Unicode letters, a final ?, the wildcard, reserved words after a dot
+fn upper?(c) { c >= 65 && c <= 90 }
+δ = 3
+r = java.List.set(xs, _)
+
+// numbers: hexadecimal, numerals, ranges whose `.` ends the number
+crc = 0xEDB88320
+x = 1.5e-3 + 0.5 + 1e9 + 2^16
+s = 0..n-1
+t = ..0
+
+// strings: the six escapes, an unknown one, no splice outside a host body
+msg = "tab\t nl\n cr\r bs\\ q\" u\u{1F600} ${not_a_splice}"
+bad = "a\q"
+
+// tags and primes share the apostrophe
+o = 'some(v)
+e = result.'err(e)
+fn f(n ∈ Nat) (r ∈ Nat) ensure r' >= n { n }
+
+// quoted names
+g = go.`>=`(a, b)
+h = `big+`
+
+// symbols and their ASCII spellings
+p = x ∈ S && y ∉ T || !(A ⊆ B) && C ⊂ D
+q = x \in S && y \notin T || A \subseteq B && C \subset D
+u = A ∪ B ∩ C ∖ D × E
+v = A \cup B \cap C \ D \X E
+w = ∀ i ∈ S : ∃ j ∈ S : i < j ⇒ j > i ⇔ true
+z = \A i \in S : \E j \in S : i < j => j > i <=> false
+b = a ⊕ c \oplus d << 2 >> 1 & 3 | ~4
+d = a ÷ b \div c
+m = a mod b
+k = ∅ ∪ \emptyset
+a, b := b, a
+l = f(xs...)

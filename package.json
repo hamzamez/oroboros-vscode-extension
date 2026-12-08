@@ -1,0 +1,77 @@
+{
+  "name": "oroboros",
+  "displayName": "Oroboros",
+  "description": "Syntax highlighting for Oroboros (.oro), a language whose types are sets and whose programs compile to Go, Windows, Android and the browser.",
+  "version": "0.1.0",
+  "preview": true,
+  "publisher": "hamzamez",
+  "author": "Hamza Mezerreg",
+  "license": "MIT",
+  "icon": "images/icon.png",
+  "galleryBanner": {
+    "color": "#0B1622",
+    "theme": "dark"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "keywords": [
+    "oroboros",
+    "oro",
+    "syntax",
+    "highlighting",
+    "tla+"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hamzamez/oroboros-vscode-extension.git"
+  },
+  "bugs": {
+    "url": "https://github.com/hamzamez/oroboros-vscode-extension/issues"
+  },
+  "homepage": "https://github.com/hamzamez/oroboros-vscode-extension#readme",
+  "contributes": {
+    "languages": [
+      {
+        "id": "oroboros",
+        "aliases": [
+          "Oroboros",
+          "oro"
+        ],
+        "extensions": [
+          ".oro"
+        ],
+        "configuration": "./language-configuration.json",
+        "icon": {
+          "light": "./images/file-light.svg",
+          "dark": "./images/file-dark.svg"
+        }
+      }
+    ],
+    "grammars": [
+      {
+        "language": "oroboros",
+        "scopeName": "source.oroboros",
+        "path": "./syntaxes/oroboros.tmLanguage.json"
+      }
+    ]
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "icon": "node scripts/icon.mjs",
+    "test": "node scripts/build.mjs --check && node --test \"test/*.test.mjs\"",
+    "test:update": "node scripts/build.mjs && node test/update.mjs",
+    "sync": "node scripts/sync.mjs",
+    "package": "vsce package",
+    "vscode:prepublish": "node scripts/build.mjs --check"
+  },
+  "devDependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "@vscode/vsce": "^4.1.1",
+    "vscode-oniguruma": "^2.0.1",
+    "vscode-textmate": "^9.4.1"
+  }
+}

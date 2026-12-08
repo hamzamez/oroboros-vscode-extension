@@ -1,0 +1,519 @@
+  1 | // A program: definitions, headers, blocks, choice, iteration, state.
+      "//"                     punctuation.definition.comment
+      " A program: definitions, headers, blocks, choice, iteration, state." comment.line.double-slash
+  2 | use io
+      "use"                    keyword.control.import
+      "io"                     entity.name.namespace
+  3 | use os
+      "use"                    keyword.control.import
+      "os"                     entity.name.namespace
+  4 | use result
+      "use"                    keyword.control.import
+      "result"                 entity.name.namespace
+  5 | 
+  6 | cap_in = 2^16
+      "cap_in"                 variable.other
+      "="                      keyword.operator.assignment.definition
+      "2"                      constant.numeric.integer.decimal
+      "^"                      keyword.operator.arithmetic
+      "16"                     constant.numeric.integer.decimal
+  7 | 
+  8 | set Shape = 'circle(Int) ∪ 'square(Int) ∪ 'none
+      "set"                    storage.type.set  [meta.set]
+      "Shape"                  entity.name.type  [meta.set]
+      "="                      keyword.operator.assignment.definition  [meta.set]
+      "'"                      punctuation.definition.tag  [meta.set]
+      "circle"                 constant.other.symbol.tag  [meta.set]
+      "("                      punctuation.section.parens.begin  [meta.set]
+      "Int"                    support.type.builtin  [meta.set]
+      ")"                      punctuation.section.parens.end  [meta.set]
+      "∪"                      keyword.operator.set  [meta.set]
+      "'"                      punctuation.definition.tag  [meta.set]
+      "square"                 constant.other.symbol.tag  [meta.set]
+      "("                      punctuation.section.parens.begin  [meta.set]
+      "Int"                    support.type.builtin  [meta.set]
+      ")"                      punctuation.section.parens.end  [meta.set]
+      "∪"                      keyword.operator.set  [meta.set]
+      "'"                      punctuation.definition.tag  [meta.set]
+      "none"                   constant.other.symbol.tag  [meta.set]
+  9 | set Outcome(T, E) = 'ok(T) ∪ 'err(E) success 'ok relevant
+      "set"                    storage.type.set  [meta.set]
+      "Outcome"                entity.name.type  [meta.set]
+      "("                      punctuation.section.parameters.begin  [meta.set meta.parameters]
+      "T"                      variable.parameter  [meta.set meta.parameters]
+      ","                      punctuation.separator.comma  [meta.set meta.parameters]
+      "E"                      variable.parameter  [meta.set meta.parameters]
+      ")"                      punctuation.section.parameters.end  [meta.set meta.parameters]
+      "="                      keyword.operator.assignment.definition  [meta.set]
+      "'"                      punctuation.definition.tag  [meta.set]
+      "ok"                     constant.other.symbol.tag  [meta.set]
+      "("                      punctuation.section.parens.begin  [meta.set]
+      "T"                      entity.name.type  [meta.set]
+      ")"                      punctuation.section.parens.end  [meta.set]
+      "∪"                      keyword.operator.set  [meta.set]
+      "'"                      punctuation.definition.tag  [meta.set]
+      "err"                    constant.other.symbol.tag  [meta.set]
+      "("                      punctuation.section.parens.begin  [meta.set]
+      "E"                      entity.name.type  [meta.set]
+      ")"                      punctuation.section.parens.end  [meta.set]
+      "success"                storage.modifier.marker  [meta.set]
+      "'"                      punctuation.definition.tag  [meta.set]
+      "ok"                     constant.other.symbol.tag  [meta.set]
+      "relevant"               storage.modifier.marker  [meta.set]
+ 10 | 
+ 11 | pub fn get(a ∈ Array(Int), i ∈ 0..len(a)-1) (Int) { a[i] }
+      "pub"                    storage.modifier
+      "fn"                     storage.type.function  [meta.function]
+      "get"                    entity.name.function  [meta.function]
+      "("                      punctuation.section.parameters.begin  [meta.function meta.parameters]
+      "a"                      variable.parameter  [meta.function meta.parameters]
+      "∈"                      keyword.operator.set  [meta.function meta.parameters]
+      "Array"                  support.type.builtin  [meta.function meta.parameters]
+      "("                      punctuation.section.parens.begin  [meta.function meta.parameters]
+      "Int"                    support.type.builtin  [meta.function meta.parameters]
+      ")"                      punctuation.section.parens.end  [meta.function meta.parameters]
+      ","                      punctuation.separator.comma  [meta.function meta.parameters]
+      "i"                      variable.parameter  [meta.function meta.parameters]
+      "∈"                      keyword.operator.set  [meta.function meta.parameters]
+      "0"                      constant.numeric.integer.decimal  [meta.function meta.parameters]
+      ".."                     keyword.operator.range  [meta.function meta.parameters]
+      "len"                    support.function.builtin  [meta.function meta.parameters]
+      "("                      punctuation.section.parens.begin  [meta.function meta.parameters]
+      "a"                      variable.other  [meta.function meta.parameters]
+      ")"                      punctuation.section.parens.end  [meta.function meta.parameters]
+      "-"                      keyword.operator.arithmetic  [meta.function meta.parameters]
+      "1"                      constant.numeric.integer.decimal  [meta.function meta.parameters]
+      ")"                      punctuation.section.parameters.end  [meta.function meta.parameters]
+      "("                      punctuation.section.parens.begin  [meta.function meta.result]
+      "Int"                    support.type.builtin  [meta.function meta.result]
+      ")"                      punctuation.section.parens.end  [meta.function meta.result]
+      "{"                      punctuation.section.braces.begin
+      "a"                      variable.other
+      "["                      punctuation.section.brackets.begin
+      "i"                      variable.other
+      "]"                      punctuation.section.brackets.end
+      "}"                      punctuation.section.braces.end
+ 12 | 
+ 13 | fn merge(a, b ∈ Array(Int) linear, lo, mid, hi, c) {
+      "fn"                     storage.type.function  [meta.function]
+      "merge"                  entity.name.function  [meta.function]
+      "("                      punctuation.section.parameters.begin  [meta.function meta.parameters]
+      "a"                      variable.parameter  [meta.function meta.parameters]
+      ","                      punctuation.separator.comma  [meta.function meta.parameters]
+      "b"                      variable.parameter  [meta.function meta.parameters]
+      "∈"                      keyword.operator.set  [meta.function meta.parameters]
+      "Array"                  support.type.builtin  [meta.function meta.parameters]
+      "("                      punctuation.section.parens.begin  [meta.function meta.parameters]
+      "Int"                    support.type.builtin  [meta.function meta.parameters]
+      ")"                      punctuation.section.parens.end  [meta.function meta.parameters]
+      "linear"                 storage.modifier.mode  [meta.function meta.parameters]
+      ","                      punctuation.separator.comma  [meta.function meta.parameters]
+      "lo"                     variable.parameter  [meta.function meta.parameters]
+      ","                      punctuation.separator.comma  [meta.function meta.parameters]
+      "mid"                    variable.parameter  [meta.function meta.parameters]
+      ","                      punctuation.separator.comma  [meta.function meta.parameters]
+      "hi"                     variable.parameter  [meta.function meta.parameters]
+      ","                      punctuation.separator.comma  [meta.function meta.parameters]
+      "c"                      variable.parameter  [meta.function meta.parameters]
+      ")"                      punctuation.section.parameters.end  [meta.function meta.parameters]
+      "{"                      punctuation.section.braces.begin
+ 14 |     loop i = lo, j = mid invariant lo <= i {
+      "loop"                   keyword.control
+      "i"                      variable.other
+      "="                      keyword.operator.assignment.definition
+      "lo"                     variable.other
+      ","                      punctuation.separator.comma
+      "j"                      variable.other
+      "="                      keyword.operator.assignment.definition
+      "mid"                    variable.other
+      "invariant"              keyword.other.clause
+      "lo"                     variable.other
+      "<="                     keyword.operator.comparison
+      "i"                      variable.other
+      "{"                      punctuation.section.braces.begin
+ 15 |         i < mid && j < hi && c(a[j], a[i]) < 0 -> { b[i + (j - mid)] := a[j]; again(i, j + 1) }
+      "i"                      variable.other
+      "<"                      keyword.operator.comparison
+      "mid"                    variable.other
+      "&&"                     keyword.operator.logical
+      "j"                      variable.other
+      "<"                      keyword.operator.comparison
+      "hi"                     variable.other
+      "&&"                     keyword.operator.logical
+      "c"                      entity.name.function
+      "("                      punctuation.section.parens.begin
+      "a"                      variable.other
+      "["                      punctuation.section.brackets.begin
+      "j"                      variable.other
+      "]"                      punctuation.section.brackets.end
+      ","                      punctuation.separator.comma
+      "a"                      variable.other
+      "["                      punctuation.section.brackets.begin
+      "i"                      variable.other
+      "]"                      punctuation.section.brackets.end
+      ")"                      punctuation.section.parens.end
+      "<"                      keyword.operator.comparison
+      "0"                      constant.numeric.integer.decimal
+      "->"                     keyword.operator.arrow
+      "{"                      punctuation.section.braces.begin
+      "b"                      variable.other
+      "["                      punctuation.section.brackets.begin
+      "i"                      variable.other
+      "+"                      keyword.operator.arithmetic
+      "("                      punctuation.section.parens.begin
+      "j"                      variable.other
+      "-"                      keyword.operator.arithmetic
+      "mid"                    variable.other
+      ")"                      punctuation.section.parens.end
+      "]"                      punctuation.section.brackets.end
+      ":="                     keyword.operator.assignment
+      "a"                      variable.other
+      "["                      punctuation.section.brackets.begin
+      "j"                      variable.other
+      "]"                      punctuation.section.brackets.end
+      ";"                      punctuation.terminator.statement
+      "again"                  keyword.control.again
+      "("                      punctuation.section.parens.begin
+      "i"                      variable.other
+      ","                      punctuation.separator.comma
+      "j"                      variable.other
+      "+"                      keyword.operator.arithmetic
+      "1"                      constant.numeric.integer.decimal
+      ")"                      punctuation.section.parens.end
+      "}"                      punctuation.section.braces.end
+ 16 |         else -> ()
+      "else"                   keyword.control
+      "->"                     keyword.operator.arrow
+      "("                      punctuation.section.parens.begin
+      ")"                      punctuation.section.parens.end
+ 17 |     }
+      "}"                      punctuation.section.braces.end
+ 18 | }
+      "}"                      punctuation.section.braces.end
+ 19 | 
+ 20 | pub fn divmod(a ∈ Int, b ∈ 1..) (q ∈ Int, m ∈ 0..b-1)
+      "pub"                    storage.modifier
+      "fn"                     storage.type.function  [meta.function]
+      "divmod"                 entity.name.function  [meta.function]
+      "("                      punctuation.section.parameters.begin  [meta.function meta.parameters]
+      "a"                      variable.parameter  [meta.function meta.parameters]
+      "∈"                      keyword.operator.set  [meta.function meta.parameters]
+      "Int"                    support.type.builtin  [meta.function meta.parameters]
+      ","                      punctuation.separator.comma  [meta.function meta.parameters]
+      "b"                      variable.parameter  [meta.function meta.parameters]
+      "∈"                      keyword.operator.set  [meta.function meta.parameters]
+      "1"                      constant.numeric.integer.decimal  [meta.function meta.parameters]
+      ".."                     keyword.operator.range  [meta.function meta.parameters]
+      ")"                      punctuation.section.parameters.end  [meta.function meta.parameters]
+      "("                      punctuation.section.parens.begin  [meta.function meta.result]
+      "q"                      variable.parameter  [meta.function meta.result]
+      "∈"                      keyword.operator.set  [meta.function meta.result]
+      "Int"                    support.type.builtin  [meta.function meta.result]
+      ","                      punctuation.separator.comma  [meta.function meta.result]
+      "m"                      variable.parameter  [meta.function meta.result]
+      "∈"                      keyword.operator.set  [meta.function meta.result]
+      "0"                      constant.numeric.integer.decimal  [meta.function meta.result]
+      ".."                     keyword.operator.range  [meta.function meta.result]
+      "b"                      variable.other  [meta.function meta.result]
+      "-"                      keyword.operator.arithmetic  [meta.function meta.result]
+      "1"                      constant.numeric.integer.decimal  [meta.function meta.result]
+      ")"                      punctuation.section.parens.end  [meta.function meta.result]
+ 21 |     where a >= 0
+      "where"                  keyword.other.clause  [meta.function]
+      "a"                      variable.other  [meta.function]
+      ">="                     keyword.operator.comparison  [meta.function]
+      "0"                      constant.numeric.integer.decimal  [meta.function]
+ 22 |     ensure a == q * b + m {
+      "ensure"                 keyword.other.clause  [meta.function]
+      "a"                      variable.other  [meta.function]
+      "=="                     keyword.operator.comparison  [meta.function]
+      "q"                      variable.other  [meta.function]
+      "*"                      keyword.operator.arithmetic  [meta.function]
+      "b"                      variable.other  [meta.function]
+      "+"                      keyword.operator.arithmetic  [meta.function]
+      "m"                      variable.other  [meta.function]
+      "{"                      punctuation.section.braces.begin
+ 23 |     (a / b, a mod b)
+      "("                      punctuation.section.parens.begin
+      "a"                      variable.other
+      "/"                      keyword.operator.arithmetic
+      "b"                      variable.other
+      ","                      punctuation.separator.comma
+      "a"                      variable.other
+      "mod"                    keyword.operator.arithmetic.mod
+      "b"                      variable.other
+      ")"                      punctuation.section.parens.end
+ 24 | }
+      "}"                      punctuation.section.braces.end
+ 25 | 
+ 26 | fn by(t ∈ Array(Int), c ∈ fn(u ∈ Int, v ∈ Int) (Int) pure) (Array(Int)) {
+      "fn"                     storage.type.function  [meta.function]
+      "by"                     entity.name.function  [meta.function]
+      "("                      punctuation.section.parameters.begin  [meta.function meta.parameters]
+      "t"                      variable.parameter  [meta.function meta.parameters]
+      "∈"                      keyword.operator.set  [meta.function meta.parameters]
+      "Array"                  support.type.builtin  [meta.function meta.parameters]
+      "("                      punctuation.section.parens.begin  [meta.function meta.parameters]
+      "Int"                    support.type.builtin  [meta.function meta.parameters]
+      ")"                      punctuation.section.parens.end  [meta.function meta.parameters]
+      ","                      punctuation.separator.comma  [meta.function meta.parameters]
+      "c"                      variable.parameter  [meta.function meta.parameters]
+      "∈"                      keyword.operator.set  [meta.function meta.parameters]
+      "fn"                     storage.type.function  [meta.function meta.parameters meta.function]
+      "("                      punctuation.section.parameters.begin  [meta.function meta.parameters meta.function meta.parameters]
+      "u"                      variable.parameter  [meta.function meta.parameters meta.function meta.parameters]
+      "∈"                      keyword.operator.set  [meta.function meta.parameters meta.function meta.parameters]
+      "Int"                    support.type.builtin  [meta.function meta.parameters meta.function meta.parameters]
+      ","                      punctuation.separator.comma  [meta.function meta.parameters meta.function meta.parameters]
+      "v"                      variable.parameter  [meta.function meta.parameters meta.function meta.parameters]
+      "∈"                      keyword.operator.set  [meta.function meta.parameters meta.function meta.parameters]
+      "Int"                    support.type.builtin  [meta.function meta.parameters meta.function meta.parameters]
+      ")"                      punctuation.section.parameters.end  [meta.function meta.parameters meta.function meta.parameters]
+      "("                      punctuation.section.parens.begin  [meta.function meta.parameters meta.function meta.result]
+      "Int"                    support.type.builtin  [meta.function meta.parameters meta.function meta.result]
+      ")"                      punctuation.section.parens.end  [meta.function meta.parameters meta.function meta.result]
+      "pure"                   storage.modifier  [meta.function meta.parameters meta.function]
+      ")"                      punctuation.section.parameters.end  [meta.function meta.parameters]
+      "("                      punctuation.section.parens.begin  [meta.function meta.result]
+      "Array"                  support.type.builtin  [meta.function meta.result]
+      "("                      punctuation.section.parens.begin  [meta.function meta.result]
+      "Int"                    support.type.builtin  [meta.function meta.result]
+      ")"                      punctuation.section.parens.end  [meta.function meta.result]
+      ")"                      punctuation.section.parens.end  [meta.function meta.result]
+      "{"                      punctuation.section.braces.begin
+ 27 |     n = len(t)
+      "n"                      variable.other
+      "="                      keyword.operator.assignment.definition
+      "len"                    support.function.builtin
+      "("                      punctuation.section.parens.begin
+      "t"                      variable.other
+      ")"                      punctuation.section.parens.end
+ 28 |     var a := array { t[k] : k ∈ 0..n - 1 }
+      "var"                    storage.type.var
+      "a"                      variable.other.readwrite
+      ":="                     keyword.operator.assignment
+      "array"                  keyword.other.former
+      "{"                      punctuation.section.braces.begin
+      "t"                      variable.other
+      "["                      punctuation.section.brackets.begin
+      "k"                      variable.other
+      "]"                      punctuation.section.brackets.end
+      ":"                      punctuation.separator.colon
+      "k"                      variable.other
+      "∈"                      keyword.operator.set
+      "0"                      constant.numeric.integer.decimal
+      ".."                     keyword.operator.range
+      "n"                      variable.other
+      "-"                      keyword.operator.arithmetic
+      "1"                      constant.numeric.integer.decimal
+      "}"                      punctuation.section.braces.end
+ 29 |     var m := map(16)
+      "var"                    storage.type.var
+      "m"                      variable.other.readwrite
+      ":="                     keyword.operator.assignment
+      "map"                    keyword.other.former
+      "("                      punctuation.section.parens.begin
+      "16"                     constant.numeric.integer.decimal
+      ")"                      punctuation.section.parens.end
+ 30 |     m[3] := 'some(4)
+      "m"                      variable.other
+      "["                      punctuation.section.brackets.begin
+      "3"                      constant.numeric.integer.decimal
+      "]"                      punctuation.section.brackets.end
+      ":="                     keyword.operator.assignment
+      "'"                      punctuation.definition.tag
+      "some"                   constant.other.symbol.tag
+      "("                      punctuation.section.parens.begin
+      "4"                      constant.numeric.integer.decimal
+      ")"                      punctuation.section.parens.end
+ 31 |     p = record { x : 1, y : 2 }
+      "p"                      variable.other
+      "="                      keyword.operator.assignment.definition
+      "record"                 keyword.other.former
+      "{"                      punctuation.section.braces.begin
+      "x"                      variable.other
+      ":"                      punctuation.separator.colon
+      "1"                      constant.numeric.integer.decimal
+      ","                      punctuation.separator.comma
+      "y"                      variable.other
+      ":"                      punctuation.separator.colon
+      "2"                      constant.numeric.integer.decimal
+      "}"                      punctuation.section.braces.end
+ 32 |     p2 = p with { x : 5 }
+      "p2"                     variable.other
+      "="                      keyword.operator.assignment.definition
+      "p"                      variable.other
+      "with"                   keyword.operator.with
+      "{"                      punctuation.section.braces.begin
+      "x"                      variable.other
+      ":"                      punctuation.separator.colon
+      "5"                      constant.numeric.integer.decimal
+      "}"                      punctuation.section.braces.end
+ 33 |     z = zero(Point)
+      "z"                      variable.other
+      "="                      keyword.operator.assignment.definition
+      "zero"                   support.function.builtin
+      "("                      punctuation.section.parens.begin
+      "Point"                  entity.name.type
+      ")"                      punctuation.section.parens.end
+ 34 |     assert n >= 0
+      "assert"                 keyword.other.assert
+      "n"                      variable.other
+      ">="                     keyword.operator.comparison
+      "0"                      constant.numeric.integer.decimal
+ 35 |     expect 'some(v) = m[3] else abandon("no three")
+      "expect"                 keyword.control
+      "'"                      punctuation.definition.tag
+      "some"                   constant.other.symbol.tag
+      "("                      punctuation.section.parens.begin
+      "v"                      variable.other
+      ")"                      punctuation.section.parens.end
+      "="                      keyword.operator.assignment.definition
+      "m"                      variable.other
+      "["                      punctuation.section.brackets.begin
+      "3"                      constant.numeric.integer.decimal
+      "]"                      punctuation.section.brackets.end
+      "else"                   keyword.control
+      "abandon"                entity.name.function
+      "("                      punctuation.section.parens.begin
+      "\""                     punctuation.definition.string.begin
+      "no three"               string.quoted.double
+      "\""                     punctuation.definition.string.end
+      ")"                      punctuation.section.parens.end
+ 36 |     r = sort.by(t, fn(x, y) { x % 10 - y % 10 })
+      "r"                      variable.other
+      "="                      keyword.operator.assignment.definition
+      "sort"                   variable.other
+      "."                      punctuation.accessor
+      "by"                     entity.name.function
+      "("                      punctuation.section.parens.begin
+      "t"                      variable.other
+      ","                      punctuation.separator.comma
+      "fn"                     storage.type.function  [meta.function]
+      "("                      punctuation.section.parameters.begin  [meta.function meta.parameters]
+      "x"                      variable.parameter  [meta.function meta.parameters]
+      ","                      punctuation.separator.comma  [meta.function meta.parameters]
+      "y"                      variable.parameter  [meta.function meta.parameters]
+      ")"                      punctuation.section.parameters.end  [meta.function meta.parameters]
+      "{"                      punctuation.section.braces.begin
+      "x"                      variable.other
+      "%"                      keyword.operator.arithmetic
+      "10"                     constant.numeric.integer.decimal
+      "-"                      keyword.operator.arithmetic
+      "y"                      variable.other
+      "%"                      keyword.operator.arithmetic
+      "10"                     constant.numeric.integer.decimal
+      "}"                      punctuation.section.braces.end
+      ")"                      punctuation.section.parens.end
+ 37 |     s = set { k ∈ 0..n : k mod 2 == 0 }
+      "s"                      variable.other
+      "="                      keyword.operator.assignment.definition
+      "set"                    keyword.other.former
+      "{"                      punctuation.section.braces.begin
+      "k"                      variable.other
+      "∈"                      keyword.operator.set
+      "0"                      constant.numeric.integer.decimal
+      ".."                     keyword.operator.range
+      "n"                      variable.other
+      ":"                      punctuation.separator.colon
+      "k"                      variable.other
+      "mod"                    keyword.operator.arithmetic.mod
+      "2"                      constant.numeric.integer.decimal
+      "=="                     keyword.operator.comparison
+      "0"                      constant.numeric.integer.decimal
+      "}"                      punctuation.section.braces.end
+ 38 |     case shape {
+      "case"                   keyword.control
+      "shape"                  variable.other
+      "{"                      punctuation.section.braces.begin
+ 39 |         'circle(r) if r > 0 -> r
+      "'"                      punctuation.definition.tag
+      "circle"                 constant.other.symbol.tag
+      "("                      punctuation.section.parens.begin
+      "r"                      variable.other
+      ")"                      punctuation.section.parens.end
+      "if"                     keyword.control
+      "r"                      variable.other
+      ">"                      keyword.operator.comparison
+      "0"                      constant.numeric.integer.decimal
+      "->"                     keyword.operator.arrow
+      "r"                      variable.other
+ 40 |         'square(w) -> w
+      "'"                      punctuation.definition.tag
+      "square"                 constant.other.symbol.tag
+      "("                      punctuation.section.parens.begin
+      "w"                      variable.other
+      ")"                      punctuation.section.parens.end
+      "->"                     keyword.operator.arrow
+      "w"                      variable.other
+ 41 |         else -> 0
+      "else"                   keyword.control
+      "->"                     keyword.operator.arrow
+      "0"                      constant.numeric.integer.decimal
+ 42 |     }
+      "}"                      punctuation.section.braces.end
+ 43 | }
+      "}"                      punctuation.section.braces.end
+ 44 | 
+ 45 | export fn main() {
+      "export"                 storage.modifier
+      "fn"                     storage.type.function  [meta.function]
+      "main"                   entity.name.function  [meta.function]
+      "("                      punctuation.section.parameters.begin  [meta.function meta.parameters]
+      ")"                      punctuation.section.parameters.end  [meta.function meta.parameters]
+      "{"                      punctuation.section.braces.begin
+ 46 |     try data = os.ReadFile("in.txt") {
+      "try"                    keyword.control
+      "data"                   variable.other
+      "="                      keyword.operator.assignment.definition
+      "os"                     variable.other
+      "."                      punctuation.accessor
+      "ReadFile"               entity.name.function
+      "("                      punctuation.section.parens.begin
+      "\""                     punctuation.definition.string.begin
+      "in.txt"                 string.quoted.double
+      "\""                     punctuation.definition.string.end
+      ")"                      punctuation.section.parens.end
+      "{"                      punctuation.section.braces.begin
+ 47 |         ignore(io.print_int(len(data)))
+      "ignore"                 support.function.builtin
+      "("                      punctuation.section.parens.begin
+      "io"                     variable.other
+      "."                      punctuation.accessor
+      "print_int"              entity.name.function
+      "("                      punctuation.section.parens.begin
+      "len"                    support.function.builtin
+      "("                      punctuation.section.parens.begin
+      "data"                   variable.other
+      ")"                      punctuation.section.parens.end
+      ")"                      punctuation.section.parens.end
+      ")"                      punctuation.section.parens.end
+ 48 |     } else {
+      "}"                      punctuation.section.braces.end
+      "else"                   keyword.control
+      "{"                      punctuation.section.braces.begin
+ 49 |         result.'err(e) -> ignore(io.print_string("failed"))
+      "result"                 variable.other
+      "."                      punctuation.accessor
+      "'"                      punctuation.definition.tag
+      "err"                    constant.other.symbol.tag
+      "("                      punctuation.section.parens.begin
+      "e"                      variable.other
+      ")"                      punctuation.section.parens.end
+      "->"                     keyword.operator.arrow
+      "ignore"                 support.function.builtin
+      "("                      punctuation.section.parens.begin
+      "io"                     variable.other
+      "."                      punctuation.accessor
+      "print_string"           entity.name.function
+      "("                      punctuation.section.parens.begin
+      "\""                     punctuation.definition.string.begin
+      "failed"                 string.quoted.double
+      "\""                     punctuation.definition.string.end
+      ")"                      punctuation.section.parens.end
+      ")"                      punctuation.section.parens.end
+ 50 |     }
+      "}"                      punctuation.section.braces.end
+ 51 | }
+      "}"                      punctuation.section.braces.end
+ 52 | 
