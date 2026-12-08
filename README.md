@@ -21,6 +21,19 @@ types are sets and whose programs compile to Go, Windows, Android and the browse
 - **Target files**: host bodies `host expr "…${x}…" import "p"` with their named splices, C calls
   `host expr call F(&x, NULL) stdcall lib "kernel32"`, and the model's data: `repr`, `realize`,
   `glue`, `triple`, `fact`, `runtime`, `build`, ….
+- **Markdown**: a fenced block marked `oro` or `oroboros` is highlighted as Oroboros in the
+  editor and in the preview (`Ctrl+Shift+V`), by the same grammar, and `Ctrl+/` inside it
+  writes `//`:
+
+  ````markdown
+  ```oro
+  fn square(n ∈ Int) (Int) { n * n }
+  ```
+  ````
+- **Typing the symbols**: type `\` and a list offers every symbol with its ASCII spelling beside
+  it, `∈  \in`, `∪  \cup`, `⇒  =>`, …; keep typing to narrow it (`\cu` leaves `∪`) and pick one to
+  write the symbol. It works in `.oro` files and in Markdown's ```oro blocks, and not inside a
+  string, where `\` begins an escape.
 - **Refused spellings** (`private`, `cdecl`, `jump`, …) are marked, as are the bidirectional
   control characters the language refuses anywhere.
 

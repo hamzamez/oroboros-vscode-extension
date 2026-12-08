@@ -1,0 +1,82 @@
+[
+  {
+    "symbol": "∈",
+    "spelling": "\\in",
+    "name": "element of"
+  },
+  {
+    "symbol": "∉",
+    "spelling": "\\notin",
+    "name": "not an element of"
+  },
+  {
+    "symbol": "∪",
+    "spelling": "\\cup",
+    "name": "union"
+  },
+  {
+    "symbol": "∩",
+    "spelling": "\\cap",
+    "name": "intersection"
+  },
+  {
+    "symbol": "∖",
+    "spelling": "\\",
+    "name": "set difference"
+  },
+  {
+    "symbol": "⊆",
+    "spelling": "\\subseteq",
+    "name": "subset or equal"
+  },
+  {
+    "symbol": "⊂",
+    "spelling": "\\subset",
+    "name": "proper subset"
+  },
+  {
+    "symbol": "×",
+    "spelling": "\\X",
+    "name": "Cartesian product"
+  },
+  {
+    "symbol": "∀",
+    "spelling": "\\A",
+    "name": "for all"
+  },
+  {
+    "symbol": "∃",
+    "spelling": "\\E",
+    "name": "there exists"
+  },
+  {
+    "symbol": "⇒",
+    "spelling": "=>",
+    "name": "implies"
+  },
+  {
+    "symbol": "⇔",
+    "spelling": "<=>",
+    "name": "if and only if"
+  },
+  {
+    "symbol": "⊕",
+    "spelling": "\\oplus",
+    "name": "exclusive or"
+  },
+  {
+    "symbol": "÷",
+    "spelling": "\\div",
+    "name": "exact quotient"
+  },
+  {
+    "symbol": "↦",
+    "spelling": "\\mapsto",
+    "name": "points to"
+  },
+  {
+    "symbol": "∅",
+    "spelling": "\\emptyset",
+    "name": "the empty set"
+  }
+]

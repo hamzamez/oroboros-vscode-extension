@@ -101,6 +101,42 @@ function operators() {
 const n = (scope) => ({ name: `${scope}.oroboros` });
 const inc = (...names) => names.map((x) => ({ include: `#${x}` }));
 
+// Oroboros inside Markdown: a fenced block whose info string's first word is `oro` or
+// `oroboros`, ```oro, injected into VS Code's Markdown grammar ahead of its own rules (`L:`),
+// its body the language's grammar. The fence's shape is Markdown's own, as its grammar
+// writes it for ```go (markdown-basics, `fenced_code_block_go`).
+export const FENCE_LANGUAGES = ['oro', 'oroboros'];
+
+export function markdownGrammar() {
+  return {
+    $schema: 'https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json',
+    scopeName: 'markdown.oroboros.codeblock',
+    injectionSelector: 'L:text.html.markdown',
+    patterns: [{ include: '#fenced' }],
+    repository: {
+      fenced: {
+        begin: `(^|\\G)(\\s*)(\`{3,}|~{3,})\\s*(?i:(${FENCE_LANGUAGES.join('|')})((\\s+|:|,|\\{|\\?)[^\`]*)?$)`,
+        name: 'markup.fenced_code.block.markdown',
+        end: r`(^|\G)(\2|\s{0,3})(\3)\s*$`,
+        beginCaptures: {
+          3: { name: 'punctuation.definition.markdown' },
+          4: { name: 'fenced_code.block.language.markdown' },
+          5: { name: 'fenced_code.block.language.attributes.markdown' },
+        },
+        endCaptures: { 3: { name: 'punctuation.definition.markdown' } },
+        patterns: [
+          {
+            begin: r`(^|\G)(\s*)(.*)`,
+            while: r`(^|\G)(?!\s*([\x60~]{3,})\s*$)`,
+            contentName: 'meta.embedded.block.oroboros',
+            patterns: [{ include: 'source.oroboros' }],
+          },
+        ],
+      },
+    },
+  };
+}
+
 export function grammar() {
   const repository = {
     // ------------------------------------------------------------ gaps and literals

@@ -82,6 +82,28 @@ export const asciiSpellings = {
   '\\emptyset': '∅',
 };
 
+// What each symbol is, for the completion list that offers it on `\` (extension/symbols.js), in
+// j.md §1.6's order. The list's spellings are asciiSpellings, `\` alone for ∖, and `=>`, `<=>`
+// for ⇒, ⇔ (j.md §1.6).
+export const symbolNames = {
+  '∈': 'element of',
+  '∉': 'not an element of',
+  '∪': 'union',
+  '∩': 'intersection',
+  '∖': 'set difference',
+  '⊆': 'subset or equal',
+  '⊂': 'proper subset',
+  '×': 'Cartesian product',
+  '∀': 'for all',
+  '∃': 'there exists',
+  '⇒': 'implies',
+  '⇔': 'if and only if',
+  '⊕': 'exclusive or',
+  '÷': 'exact quotient',
+  '↦': 'points to',
+  '∅': 'the empty set',
+};
+
 // core/jlex.go's `symbols`, each in the class the grammar gives it.
 export const symbolClasses = {
   set: ['∈', '∉', '∪', '∩', '∖', '⊆', '⊂', '×'],

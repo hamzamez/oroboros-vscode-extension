@@ -11,19 +11,36 @@ const require = createRequire(import.meta.url);
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const grammarPath = join(root, 'syntaxes', 'oroboros.tmLanguage.json');
 
-let loaded;
-export async function loadGrammar() {
-  if (loaded) return loaded;
-  const wasm = readFileSync(join(dirname(require.resolve('vscode-oniguruma')), 'onig.wasm'));
-  await onig.loadWASM(wasm.buffer.slice(wasm.byteOffset, wasm.byteOffset + wasm.byteLength));
-  const registry = new vsctm.Registry({
-    onigLib: Promise.resolve({
+let onigReady;
+export function onigLib() {
+  onigReady ??= (async () => {
+    const wasm = readFileSync(join(dirname(require.resolve('vscode-oniguruma')), 'onig.wasm'));
+    await onig.loadWASM(wasm.buffer.slice(wasm.byteOffset, wasm.byteOffset + wasm.byteLength));
+    return {
       createOnigScanner: (sources) => new onig.OnigScanner(sources),
       createOnigString: (s) => new onig.OnigString(s),
-    }),
-    loadGrammar: async () => vsctm.parseRawGrammar(readFileSync(grammarPath, 'utf8'), grammarPath),
+    };
+  })();
+  return onigReady;
+}
+
+// A registry of grammars by scope name, `{ scope: path }`, with VS Code's injections.
+export function registry(paths, injections = {}) {
+  return new vsctm.Registry({
+    onigLib: onigLib(),
+    loadGrammar: async (scope) => {
+      const p = paths[scope];
+      return p ? vsctm.parseRawGrammar(readFileSync(p, 'utf8'), p) : null;
+    },
+    getInjections: (scope) => injections[scope],
   });
-  loaded = await registry.loadGrammar('source.oroboros');
+}
+
+export const syntaxes = join(root, 'syntaxes');
+
+let loaded;
+export async function loadGrammar() {
+  loaded ??= await registry({ 'source.oroboros': grammarPath }).loadGrammar('source.oroboros');
   return loaded;
 }
 

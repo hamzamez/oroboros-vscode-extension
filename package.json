@@ -33,6 +33,11 @@
     "url": "https://github.com/hamzamez/oroboros-vscode-extension/issues"
   },
   "homepage": "https://github.com/hamzamez/oroboros-vscode-extension#readme",
+  "main": "./extension/main.js",
+  "activationEvents": [
+    "onLanguage:oroboros",
+    "onLanguage:markdown"
+  ],
   "contributes": {
     "languages": [
       {
@@ -56,8 +61,19 @@
         "language": "oroboros",
         "scopeName": "source.oroboros",
         "path": "./syntaxes/oroboros.tmLanguage.json"
+      },
+      {
+        "scopeName": "markdown.oroboros.codeblock",
+        "path": "./syntaxes/oroboros.markdown.tmLanguage.json",
+        "injectTo": [
+          "text.html.markdown"
+        ],
+        "embeddedLanguages": {
+          "meta.embedded.block.oroboros": "oroboros"
+        }
       }
-    ]
+    ],
+    "markdown.markdownItPlugins": true
   },
   "scripts": {
     "build": "node scripts/build.mjs",
@@ -68,10 +84,13 @@
     "package": "vsce package",
     "vscode:prepublish": "node scripts/build.mjs --check"
   },
+  "dependencies": {
+    "vscode-oniguruma": "^2.0.1",
+    "vscode-textmate": "^9.4.1"
+  },
   "devDependencies": {
     "@resvg/resvg-js": "^2.6.2",
     "@vscode/vsce": "^4.1.1",
-    "vscode-oniguruma": "^2.0.1",
-    "vscode-textmate": "^9.4.1"
+    "markdown-it": "^15.0.3"
   }
 }

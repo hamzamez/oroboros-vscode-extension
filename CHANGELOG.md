@@ -9,4 +9,8 @@ The first release, written from the language's specification, `docs/spec/j.md` Â
   templates, and the model's data.
 - Every mathematical symbol and its TLA+ ASCII spelling highlighted alike.
 - Refused spellings and bidirectional control characters marked.
+- Fenced ```oro and ```oroboros blocks in Markdown highlighted as Oroboros, in the editor and in
+  the Markdown preview.
+- Completion of the mathematical symbols: `\` offers each symbol beside its ASCII spelling and
+  writes the symbol, in .oro files and in Markdown's ```oro blocks.
 - Comments, brackets, auto-closing pairs, indentation, and whole-name word selection.

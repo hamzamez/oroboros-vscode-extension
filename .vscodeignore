@@ -5,6 +5,16 @@
 !LICENSE
 !language-configuration.json
 !syntaxes/oroboros.tmLanguage.json
+!syntaxes/oroboros.markdown.tmLanguage.json
 !images/icon.png
 !images/file-dark.svg
 !images/file-light.svg
+!extension/*.js
+!extension/symbols.json
+!node_modules/vscode-textmate/package.json
+!node_modules/vscode-textmate/LICENSE.md
+!node_modules/vscode-textmate/release/main.js
+!node_modules/vscode-oniguruma/package.json
+!node_modules/vscode-oniguruma/LICENSE.txt
+!node_modules/vscode-oniguruma/release/main.js
+!node_modules/vscode-oniguruma/release/onig.wasm
