@@ -2,7 +2,7 @@
   "name": "oroboros",
   "displayName": "Oroboros",
   "description": "Syntax highlighting for Oroboros (.oro), a language whose types are sets and whose programs compile to Go, Windows, Android and the browser.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "preview": true,
   "publisher": "hamzamez",
   "author": "Hamza Mezerreg",

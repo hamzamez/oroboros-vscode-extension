@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.1 (preview)
+
+- `throws`, a host declaration that signals failure by throwing, and `by`, in
+  `` repr shift 63 by go.`>>`, go.`&` ``, highlighted as the language's words.
+- A value named `private` is no longer marked as the refused word; only `private` before a
+  declaration is.
+
 ## 0.1.0 (preview)
 
 The first release, written from the language's specification, `docs/spec/j.md` §1–2, and its lexer.
