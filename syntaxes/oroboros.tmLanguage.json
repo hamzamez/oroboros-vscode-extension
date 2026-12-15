@@ -552,7 +552,7 @@
           "name": "storage.modifier.mode.oroboros"
         },
         {
-          "match": "^\\s*(private)(?=\\s)",
+          "match": "^\\s*(private)(?=\\s+(?:pub|export|fn|spec|lemma|set)(?![\\p{L}\\p{N}\\p{M}_?]))",
           "captures": {
             "1": {
               "name": "invalid.deprecated.refused.oroboros"
@@ -620,7 +620,7 @@
           "name": "entity.name.function.oroboros"
         }
       },
-      "end": "(?=[{};,)\\]}])|(?=^\\s*(?!(?:where|ensure|invariant|pure|index|variadic|calls|ordered|kept)(?![\\p{L}\\p{N}\\p{M}_?]))\\S)",
+      "end": "(?=[{};,)\\]}])|(?=^\\s*(?!(?:invariant|variadic|ordered|ensure|throws|linear|where|index|calls|inout|pure|kept|out)(?![\\p{L}\\p{N}\\p{M}_?]))\\S)",
       "name": "meta.function.oroboros",
       "patterns": [
         {
@@ -727,7 +727,7 @@
           "name": "keyword.other.clause.oroboros"
         },
         {
-          "match": "(?:(?<=\\.\\.)|(?<![\\p{L}\\p{N}\\p{M}_?.]))(?:variadic|ordered|index|calls|pure)(?![\\p{L}\\p{N}\\p{M}_?])",
+          "match": "(?:(?<=\\.\\.)|(?<![\\p{L}\\p{N}\\p{M}_?.]))(?:variadic|ordered|throws|index|calls|pure)(?![\\p{L}\\p{N}\\p{M}_?])",
           "name": "storage.modifier.oroboros"
         },
         {
@@ -989,7 +989,7 @@
       ]
     },
     "repr-word": {
-      "match": "(?:(?<=\\.\\.)|(?<![\\p{L}\\p{N}\\p{M}_?.]))(?:emulated|segment|library|narrow|double|divide|scalar|niche|write|limbs|shift|word|read|pair|wrap|pack|size|big|ref|c)(?![\\p{L}\\p{N}\\p{M}_?])",
+      "match": "(?:(?<=\\.\\.)|(?<![\\p{L}\\p{N}\\p{M}_?.]))(?:emulated|segment|library|narrow|double|divide|scalar|niche|write|limbs|shift|word|read|pair|wrap|pack|size|big|ref|by|c)(?![\\p{L}\\p{N}\\p{M}_?])",
       "name": "keyword.other.model.oroboros"
     },
     "realize": {

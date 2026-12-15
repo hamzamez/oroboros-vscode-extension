@@ -14,6 +14,7 @@ module go/strconv {
     MaxRune ∈ set { 1114111 } = host "utf8.MaxRune" import "unicode/utf8"
     pub fn Label() (String) { host stmt "L${#}: $${x} ${r:b}" }
     pub fn Visit(a ∈ Array(Int), f ∈ fn(x ∈ elems(a)) () ordered calls 0..len(a)) () { host stmt "visit(${a}, ${f})" }
+    pub fn Of(first ∈ String) (r ∈ result.Result(Path, error)) throws ensure r ↦ _ { host expr "Path.of(${first})" }
     pub fn Lookup(m ∈ Map(Int, Int), k ∈ Int) (Option(Int)) { host expr "${m}[${k}]" comma_ok }
 }
 
@@ -45,6 +46,7 @@ repr -2^63..2^63-1 word
 repr 0..2^8-1 host "byte"
 repr error niche host expr "%s == nil"
 repr big limbs
+repr shift 63 by go.`>>`, go.`&`
 realize `+` = llvm.add checked lang.add_checked
 structural fold_range `loop` pure
 include `go/io/Reader` `go/io/Writer`

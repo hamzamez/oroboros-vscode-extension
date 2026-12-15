@@ -303,8 +303,9 @@ export function grammar() {
         { match: `${word(W.clauses)}${NOT_USED_AS_NAME}(?!\\s*[,)])`, name: 'keyword.other.clause.oroboros' },
         // `out T` as an argument (j.md §2.7).
         { match: `${START}out(?=\\s+[\\p{L}_(])`, name: 'storage.modifier.mode.oroboros' },
-        // `private` is refused, private being the default (ADR 0078).
-        { match: r`^\s*(private)(?=\s)`, captures: { 1: n('invalid.deprecated.refused') } },
+        // `private` before a declaration is refused, private being the default (ADR 0078); a
+        // value named `private` is a name.
+        { match: r`^\s*(private)(?=\s+(?:pub|export|fn|spec|lemma|set)(?![\p{L}\p{N}\p{M}_?]))`, captures: { 1: n('invalid.deprecated.refused') } },
       ],
     },
 
@@ -340,7 +341,8 @@ export function grammar() {
         2: n('entity.name.function'),
         3: n('entity.name.function'),
       },
-      end: r`(?=[{};,)\]}])|(?=^\s*(?!(?:where|ensure|invariant|pure|index|variadic|calls|ordered|kept)(?![\p{L}\p{N}\p{M}_?]))\S)`,
+      // A line continues the header when it begins with a clause, a marker or a mode.
+      end: r`(?=[{};,)\]}])|(?=^\s*(?!(?:` + alt([...W.clauses, ...W.headerMarkers, ...W.modes]) + r`)(?![\p{L}\p{N}\p{M}_?]))\S)`,
       name: 'meta.function.oroboros',
       patterns: [
         ...inc('comment', 'bidi'),

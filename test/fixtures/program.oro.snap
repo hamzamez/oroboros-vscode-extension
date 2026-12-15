@@ -361,7 +361,14 @@
       "n"                      variable.other
       ">="                     keyword.operator.comparison
       "0"                      constant.numeric.integer.decimal
- 35 |     expect 'some(v) = m[3] else abandon("no three")
+ 35 |     private = is_private(n)
+      "private"                variable.other
+      "="                      keyword.operator.assignment.definition
+      "is_private"             entity.name.function
+      "("                      punctuation.section.parens.begin
+      "n"                      variable.other
+      ")"                      punctuation.section.parens.end
+ 36 |     expect 'some(v) = m[3] else abandon("no three")
       "expect"                 keyword.control
       "'"                      punctuation.definition.tag
       "some"                   constant.other.symbol.tag
@@ -380,7 +387,7 @@
       "no three"               string.quoted.double
       "\""                     punctuation.definition.string.end
       ")"                      punctuation.section.parens.end
- 36 |     r = sort.by(t, fn(x, y) { x % 10 - y % 10 })
+ 37 |     r = sort.by(t, fn(x, y) { x % 10 - y % 10 })
       "r"                      variable.other
       "="                      keyword.operator.assignment.definition
       "sort"                   variable.other
@@ -405,7 +412,7 @@
       "10"                     constant.numeric.integer.decimal
       "}"                      punctuation.section.braces.end
       ")"                      punctuation.section.parens.end
- 37 |     s = set { k ∈ 0..n : k mod 2 == 0 }
+ 38 |     s = set { k ∈ 0..n : k mod 2 == 0 }
       "s"                      variable.other
       "="                      keyword.operator.assignment.definition
       "set"                    keyword.other.former
@@ -422,11 +429,11 @@
       "=="                     keyword.operator.comparison
       "0"                      constant.numeric.integer.decimal
       "}"                      punctuation.section.braces.end
- 38 |     case shape {
+ 39 |     case shape {
       "case"                   keyword.control
       "shape"                  variable.other
       "{"                      punctuation.section.braces.begin
- 39 |         'circle(r) if r > 0 -> r
+ 40 |         'circle(r) if r > 0 -> r
       "'"                      punctuation.definition.tag
       "circle"                 constant.other.symbol.tag
       "("                      punctuation.section.parens.begin
@@ -438,7 +445,7 @@
       "0"                      constant.numeric.integer.decimal
       "->"                     keyword.operator.arrow
       "r"                      variable.other
- 40 |         'square(w) -> w
+ 41 |         'square(w) -> w
       "'"                      punctuation.definition.tag
       "square"                 constant.other.symbol.tag
       "("                      punctuation.section.parens.begin
@@ -446,23 +453,23 @@
       ")"                      punctuation.section.parens.end
       "->"                     keyword.operator.arrow
       "w"                      variable.other
- 41 |         else -> 0
+ 42 |         else -> 0
       "else"                   keyword.control
       "->"                     keyword.operator.arrow
       "0"                      constant.numeric.integer.decimal
- 42 |     }
+ 43 |     }
       "}"                      punctuation.section.braces.end
- 43 | }
+ 44 | }
       "}"                      punctuation.section.braces.end
- 44 | 
- 45 | export fn main() {
+ 45 | 
+ 46 | export fn main() {
       "export"                 storage.modifier
       "fn"                     storage.type.function  [meta.function]
       "main"                   entity.name.function  [meta.function]
       "("                      punctuation.section.parameters.begin  [meta.function meta.parameters]
       ")"                      punctuation.section.parameters.end  [meta.function meta.parameters]
       "{"                      punctuation.section.braces.begin
- 46 |     try data = os.ReadFile("in.txt") {
+ 47 |     try data = os.ReadFile("in.txt") {
       "try"                    keyword.control
       "data"                   variable.other
       "="                      keyword.operator.assignment.definition
@@ -475,7 +482,7 @@
       "\""                     punctuation.definition.string.end
       ")"                      punctuation.section.parens.end
       "{"                      punctuation.section.braces.begin
- 47 |         ignore(io.print_int(len(data)))
+ 48 |         ignore(io.print_int(len(data)))
       "ignore"                 support.function.builtin
       "("                      punctuation.section.parens.begin
       "io"                     variable.other
@@ -488,11 +495,11 @@
       ")"                      punctuation.section.parens.end
       ")"                      punctuation.section.parens.end
       ")"                      punctuation.section.parens.end
- 48 |     } else {
+ 49 |     } else {
       "}"                      punctuation.section.braces.end
       "else"                   keyword.control
       "{"                      punctuation.section.braces.begin
- 49 |         result.'err(e) -> ignore(io.print_string("failed"))
+ 50 |         result.'err(e) -> ignore(io.print_string("failed"))
       "result"                 variable.other
       "."                      punctuation.accessor
       "'"                      punctuation.definition.tag
@@ -512,8 +519,8 @@
       "\""                     punctuation.definition.string.end
       ")"                      punctuation.section.parens.end
       ")"                      punctuation.section.parens.end
- 50 |     }
+ 51 |     }
       "}"                      punctuation.section.braces.end
- 51 | }
+ 52 | }
       "}"                      punctuation.section.braces.end
- 52 | 
+ 53 | 

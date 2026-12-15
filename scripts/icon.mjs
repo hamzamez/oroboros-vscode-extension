@@ -1,6 +1,7 @@
 // The icons, drawn from their geometry: a snake on a circle, tapering to its tail, whose head
 // takes the tail's tip; inside it, ∈, membership, the language's first symbol.
-//   node scripts/icon.mjs   writes images/icon.svg, images/icon.png (256 px, the Marketplace's)
+//   node scripts/icon.mjs   writes images/icon.svg, images/icon.png (256 px, the Marketplace's),
+//                           images/publisher-128.png (the publisher's logo)
 //                           and the file icons images/file-dark.svg, images/file-light.svg
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
@@ -68,6 +69,8 @@ function snake(o) {
   writeFileSync(join(dir, 'icon.svg'), svg);
   const png = new Resvg(svg, { fitTo: { mode: 'width', value: 256 } }).render().asPng();
   writeFileSync(join(dir, 'icon.png'), png);
+  // the Marketplace publisher's logo, which it takes at 128 px (not shipped)
+  writeFileSync(join(dir, 'publisher-128.png'), new Resvg(svg, { fitTo: { mode: 'width', value: 128 } }).render().asPng());
 }
 
 // ---------------------------------------------------------------- the file icons, 16 px

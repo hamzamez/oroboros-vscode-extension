@@ -32,6 +32,7 @@ fn by(t ∈ Array(Int), c ∈ fn(u ∈ Int, v ∈ Int) (Int) pure) (Array(Int)) 
     p2 = p with { x : 5 }
     z = zero(Point)
     assert n >= 0
+    private = is_private(n)
     expect 'some(v) = m[3] else abandon("no three")
     r = sort.by(t, fn(x, y) { x % 10 - y % 10 })
     s = set { k ∈ 0..n : k mod 2 == 0 }

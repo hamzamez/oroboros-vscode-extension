@@ -14,7 +14,7 @@ export const reserved = [
 
 // j.md §1.4, "Contextual": keywords only in the clause positions the grammar gives them.
 export const contextual = [
-  'where', 'ensure', 'invariant', 'pure', 'index', 'variadic', 'inout', 'out', 'linear', 'as',
+  'where', 'ensure', 'invariant', 'pure', 'index', 'variadic', 'throws', 'inout', 'out', 'linear', 'as',
   'host', 'expr', 'stmt', 'call', 'stdcall', 'import', 'lib', 'checked', 'comma_ok', 'success',
   'relevant', 'calls', 'ordered', 'kept', 'ctx', 'mod', 'record', 'with',
 ];
@@ -23,7 +23,7 @@ export const contextual = [
 export const model = [
   'repr', 'word', 'niche', 'narrow', 'segment', 'structural', 'backend', 'link', 'build', 'artifact',
   'data', 'include', 'fact', 'underlying', 'read', 'write', 'realize', 'glue', 'triple', 'cpu',
-  'runtime', 'c', 'pack', 'size', 'len', 'NULL',
+  'runtime', 'c', 'pack', 'size', 'len', 'NULL', 'by',
 ];
 
 // j.md §1.4, "Read and refused", each with a message naming what replaced it.
@@ -33,7 +33,8 @@ export const refused = ['the', 'private', 'max_len', 'big_repr', 'int_repr', 'el
 
 // The clause words of a header (j.md §2.4): after a definition's or an arrow's parameters.
 export const clauses = ['where', 'ensure', 'invariant'];
-export const headerMarkers = ['pure', 'index', 'variadic', 'calls', 'ordered'];
+// `throws`: a host that signals failure by throwing (ADR 0222).
+export const headerMarkers = ['pure', 'index', 'variadic', 'throws', 'calls', 'ordered'];
 // A mode follows a binder's set (j.md §2.4); `kept` follows a host's callback parameter.
 export const modes = ['linear', 'inout', 'out', 'kept'];
 // A variant's markers after its union (j.md §2.2).
@@ -47,10 +48,11 @@ export const modelLines = [
 ];
 
 // What may follow `repr SUBJECT` (inventory.md §2, "`repr` subjects and choices"), with the
-// words of a C layout, `repr NAME c(…) pack(p)`, and `= size` (llvm.md §6b).
+// words of a C layout, `repr NAME c(…) pack(p)`, and `= size` (llvm.md §6b); `by` names a quotient by
+// 2^k's shift and mask, `repr shift 63 by go.\`>>\`, go.\`&\`` (ADR 0226).
 export const reprWords = [
   'word', 'niche', 'narrow', 'segment', 'read', 'write', 'big', 'limbs', 'shift', 'pair', 'wrap',
-  'double', 'divide', 'scalar', 'emulated', 'library', 'ref', 'c', 'pack', 'size',
+  'double', 'divide', 'scalar', 'emulated', 'library', 'ref', 'c', 'pack', 'size', 'by',
 ];
 
 // A host body's clauses (j.md §2.5, inventory.md §2 "Header and host clauses").
