@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.2 (preview)
 
 - A notation's block is text: `grammar.peg { … }`, `text #{ … }#`, and the names a file asks to write bare, `use grammar (peg)`. Where a name before `{` could be a loop's start, it is left as it was.
 
