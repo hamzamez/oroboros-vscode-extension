@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- A notation's block is text: `grammar.peg { … }`, `text #{ … }#`, and the names a file asks to write bare, `use grammar (peg)`. Where a name before `{` could be a loop's start, it is left as it was.
+
 ## 0.1.1 (preview)
 
 - `throws`, a host declaration that signals failure by throwing, and `by`, in

@@ -1,0 +1,166 @@
+  1 | use grammar
+      "use"                    keyword.control.import
+      "grammar"                entity.name.namespace
+  2 | use text (text, as_is)
+      "use"                    keyword.control.import
+      "text"                   entity.name.namespace
+      "("                      punctuation.section.parens.begin
+      "text"                   entity.name.function.notation
+      ","                      punctuation.separator.comma
+      "as_is"                  entity.name.function.notation
+      ")"                      punctuation.section.parens.end
+  3 | use numerals as n
+      "use"                    keyword.control.import
+      "numerals"               entity.name.namespace
+      "as"                     keyword.control.import
+      "n"                      entity.name.namespace
+  4 | 
+  5 | pub notation roman(w ∈ String) (Int) { len(utf8_encode(w)) }
+      "pub"                    storage.modifier
+      "notation"               storage.type.function  [meta.function]
+      "roman"                  entity.name.function  [meta.function]
+      "("                      punctuation.section.parameters.begin  [meta.function meta.parameters]
+      "w"                      variable.parameter  [meta.function meta.parameters]
+      "∈"                      keyword.operator.set  [meta.function meta.parameters]
+      "String"                 support.type.builtin  [meta.function meta.parameters]
+      ")"                      punctuation.section.parameters.end  [meta.function meta.parameters]
+      "("                      punctuation.section.parens.begin  [meta.function meta.result]
+      "Int"                    support.type.builtin  [meta.function meta.result]
+      ")"                      punctuation.section.parens.end  [meta.function meta.result]
+      "{"                      punctuation.section.braces.begin
+      "len"                    support.function.builtin
+      "("                      punctuation.section.parens.begin
+      "utf8_encode"            support.function.builtin
+      "("                      punctuation.section.parens.begin
+      "w"                      variable.other
+      ")"                      punctuation.section.parens.end
+      ")"                      punctuation.section.parens.end
+      "}"                      punctuation.section.braces.end
+  6 | 
+  7 | numbers = grammar.peg {
+      "numbers"                variable.other
+      "="                      keyword.operator.assignment.definition
+      "grammar"                entity.name.namespace
+      "."                      -
+      "peg"                    entity.name.function.notation
+      "{"                      punctuation.definition.string.begin
+  8 |     skip <- [ \t]*
+      "    skip <- [ \\t]*"    string.unquoted.notation
+  9 |     rule list <- "[" (number ("," number)*)? "]"
+      "    rule list <- \"[\" (number (\",\" number)*)? \"]\"" string.unquoted.notation
+ 10 |     token number <- [0-9]{1,3}   // text, and no comment
+      "    token number <- [0-9]" string.unquoted.notation
+      "{"                      string.unquoted.notation
+      "1,3"                    string.unquoted.notation
+      "}"                      string.unquoted.notation
+      "   // text, and no comment" string.unquoted.notation
+ 11 | }
+      "}"                      punctuation.definition.string.end
+ 12 | 
+ 13 | export fn main() {
+      "export"                 storage.modifier
+      "fn"                     storage.type.function  [meta.function]
+      "main"                   entity.name.function  [meta.function]
+      "("                      punctuation.section.parameters.begin  [meta.function meta.parameters]
+      ")"                      punctuation.section.parameters.end  [meta.function meta.parameters]
+      "{"                      punctuation.section.braces.begin
+ 14 |     io.print_line(text #{C:\new\{ alone}#)
+      "io"                     variable.other
+      "."                      punctuation.accessor
+      "print_line"             entity.name.function
+      "("                      punctuation.section.parens.begin
+      "text"                   entity.name.function.notation
+      "#"                      punctuation.definition.string.begin
+      "{"                      punctuation.definition.string.begin
+      "C:\\new\\{ alone"       string.unquoted.notation
+      "}"                      punctuation.definition.string.end
+      "#"                      punctuation.definition.string.end
+      ")"                      punctuation.section.parens.end
+ 15 |     io.print_line(text ##{the mark }# itself}##)
+      "io"                     variable.other
+      "."                      punctuation.accessor
+      "print_line"             entity.name.function
+      "("                      punctuation.section.parens.begin
+      "text"                   entity.name.function.notation
+      "##"                     punctuation.definition.string.begin
+      "{"                      punctuation.definition.string.begin
+      "the mark }# itself"     string.unquoted.notation
+      "}"                      punctuation.definition.string.end
+      "##"                     punctuation.definition.string.end
+      ")"                      punctuation.section.parens.end
+ 16 |     io.print_int(n.roman { MMXXVI } - pictures.numeral(len(a) + 1) { ff })
+      "io"                     variable.other
+      "."                      punctuation.accessor
+      "print_int"              entity.name.function
+      "("                      punctuation.section.parens.begin
+      "n"                      entity.name.namespace
+      "."                      -
+      "roman"                  entity.name.function.notation
+      "{"                      punctuation.definition.string.begin
+      " MMXXVI "               string.unquoted.notation
+      "}"                      punctuation.definition.string.end
+      "-"                      keyword.operator.arithmetic
+      "pictures"               variable.other
+      "."                      punctuation.accessor
+      "numeral"                entity.name.function
+      "("                      punctuation.section.parens.begin
+      "len"                    support.function.builtin
+      "("                      punctuation.section.parens.begin
+      "a"                      variable.other
+      ")"                      punctuation.section.parens.end
+      "+"                      keyword.operator.arithmetic
+      "1"                      constant.numeric.integer.decimal
+      ")"                      punctuation.section.parens.end
+      "{"                      punctuation.section.braces.begin
+      "ff"                     variable.other
+      "}"                      punctuation.section.braces.end
+      ")"                      punctuation.section.parens.end
+ 17 |     start = 3
+      "start"                  variable.other
+      "="                      keyword.operator.assignment.definition
+      "3"                      constant.numeric.integer.decimal
+ 18 |     loop k = start { k >= 5 -> k; else -> again(k + 1) }
+      "loop"                   keyword.control
+      "k"                      variable.other
+      "="                      keyword.operator.assignment.definition
+      "start"                  variable.other
+      "{"                      punctuation.section.braces.begin
+      "k"                      variable.other
+      ">="                     keyword.operator.comparison
+      "5"                      constant.numeric.integer.decimal
+      "->"                     keyword.operator.arrow
+      "k"                      variable.other
+      ";"                      punctuation.terminator.statement
+      "else"                   keyword.control
+      "->"                     keyword.operator.arrow
+      "again"                  keyword.control.again
+      "("                      punctuation.section.parens.begin
+      "k"                      variable.other
+      "+"                      keyword.operator.arithmetic
+      "1"                      constant.numeric.integer.decimal
+      ")"                      punctuation.section.parens.end
+      "}"                      punctuation.section.braces.end
+ 19 |     if r.done { 1 } else { case { ready -> 2; else -> 3 } }
+      "if"                     keyword.control
+      "r"                      variable.other
+      "."                      punctuation.accessor
+      "done"                   variable.other.property
+      "{"                      punctuation.section.braces.begin
+      "1"                      constant.numeric.integer.decimal
+      "}"                      punctuation.section.braces.end
+      "else"                   keyword.control
+      "{"                      punctuation.section.braces.begin
+      "case"                   keyword.control
+      "{"                      punctuation.section.braces.begin
+      "ready"                  variable.other
+      "->"                     keyword.operator.arrow
+      "2"                      constant.numeric.integer.decimal
+      ";"                      punctuation.terminator.statement
+      "else"                   keyword.control
+      "->"                     keyword.operator.arrow
+      "3"                      constant.numeric.integer.decimal
+      "}"                      punctuation.section.braces.end
+      "}"                      punctuation.section.braces.end
+ 20 | }
+      "}"                      punctuation.section.braces.end
+ 21 | 

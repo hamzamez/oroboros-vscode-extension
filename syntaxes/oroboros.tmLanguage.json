@@ -562,7 +562,7 @@
       ]
     },
     "use": {
-      "match": "(?:(?<=\\.\\.)|(?<![\\p{L}\\p{N}\\p{M}_?.]))(use)\\s+([\\p{L}_][\\p{L}\\p{N}\\p{M}_]*\\??(?:/[\\p{L}_][\\p{L}\\p{N}\\p{M}_]*\\??)*)(?:\\s+(as)\\s+([\\p{L}_][\\p{L}\\p{N}\\p{M}_]*\\??))?",
+      "match": "(?:(?<=\\.\\.)|(?<![\\p{L}\\p{N}\\p{M}_?.]))(use)\\s+([\\p{L}_][\\p{L}\\p{N}\\p{M}_]*\\??(?:/[\\p{L}_][\\p{L}\\p{N}\\p{M}_]*\\??)*)(?:\\s+(as)\\s+([\\p{L}_][\\p{L}\\p{N}\\p{M}_]*\\??))?(?:\\s*(\\()([^()\\n]*)(\\)))?",
       "captures": {
         "1": {
           "name": "keyword.control.import.oroboros"
@@ -575,8 +575,172 @@
         },
         "4": {
           "name": "entity.name.namespace.oroboros"
+        },
+        "5": {
+          "name": "punctuation.section.parens.begin.oroboros"
+        },
+        "6": {
+          "patterns": [
+            {
+              "match": "[\\p{L}_][\\p{L}\\p{N}\\p{M}_]*\\??",
+              "name": "entity.name.function.notation.oroboros"
+            },
+            {
+              "include": "#operator"
+            }
+          ]
+        },
+        "7": {
+          "name": "punctuation.section.parens.end.oroboros"
         }
       }
+    },
+    "notation": {
+      "patterns": [
+        {
+          "begin": "(?:(?<=\\.\\.)|(?<![\\p{L}\\p{N}\\p{M}_?.]))()(?!(?:provides|expect|assert|module|export|record|lemma|array|again|axiom|false|spec|loop|case|else|true|set|map|var|try|use|pub|fn|if)(?![\\p{L}\\p{N}\\p{M}_?]))(?:([\\p{L}_][\\p{L}\\p{N}\\p{M}_]*\\??)\\.)?([\\p{L}_][\\p{L}\\p{N}\\p{M}_]*\\??)(\\((?:[^()\\n]|\\([^()\\n]*\\))*\\))?\\s*(#+)(\\{)",
+          "beginCaptures": {
+            "1": {
+              "patterns": [
+                {
+                  "include": "#item"
+                }
+              ]
+            },
+            "2": {
+              "name": "entity.name.namespace.oroboros"
+            },
+            "3": {
+              "name": "entity.name.function.notation.oroboros"
+            },
+            "4": {
+              "patterns": [
+                {
+                  "include": "#item"
+                }
+              ]
+            },
+            "5": {
+              "name": "punctuation.definition.string.begin.oroboros"
+            },
+            "6": {
+              "name": "punctuation.definition.string.begin.oroboros"
+            }
+          },
+          "end": "(\\})(\\5)",
+          "endCaptures": {
+            "1": {
+              "name": "punctuation.definition.string.end.oroboros"
+            },
+            "2": {
+              "name": "punctuation.definition.string.end.oroboros"
+            }
+          },
+          "contentName": "string.unquoted.notation.oroboros",
+          "patterns": []
+        },
+        {
+          "begin": "(?:(?<=[(,])|(?<=[(,>]\\s))()(?!(?:provides|expect|assert|module|export|record|lemma|array|again|axiom|false|spec|loop|case|else|true|set|map|var|try|use|pub|fn|if)(?![\\p{L}\\p{N}\\p{M}_?]))(?:([\\p{L}_][\\p{L}\\p{N}\\p{M}_]*\\??)\\.)?([\\p{L}_][\\p{L}\\p{N}\\p{M}_]*\\??)(\\((?:[^()\\n]|\\([^()\\n]*\\))*\\))?\\s*()(\\{)",
+          "beginCaptures": {
+            "1": {
+              "patterns": [
+                {
+                  "include": "#item"
+                }
+              ]
+            },
+            "2": {
+              "name": "entity.name.namespace.oroboros"
+            },
+            "3": {
+              "name": "entity.name.function.notation.oroboros"
+            },
+            "4": {
+              "patterns": [
+                {
+                  "include": "#item"
+                }
+              ]
+            },
+            "5": {
+              "name": "punctuation.definition.string.begin.oroboros"
+            },
+            "6": {
+              "name": "punctuation.definition.string.begin.oroboros"
+            }
+          },
+          "end": "(\\})()",
+          "endCaptures": {
+            "1": {
+              "name": "punctuation.definition.string.end.oroboros"
+            },
+            "2": {
+              "name": "punctuation.definition.string.end.oroboros"
+            }
+          },
+          "contentName": "string.unquoted.notation.oroboros",
+          "patterns": [
+            {
+              "include": "#notation-braces"
+            }
+          ]
+        },
+        {
+          "begin": "^(\\s*(?:pub\\s+)?[\\p{L}_][\\p{L}\\p{N}\\p{M}_]*\\??\\s*:?=\\s*)(?!(?:provides|expect|assert|module|export|record|lemma|array|again|axiom|false|spec|loop|case|else|true|set|map|var|try|use|pub|fn|if)(?![\\p{L}\\p{N}\\p{M}_?]))(?:([\\p{L}_][\\p{L}\\p{N}\\p{M}_]*\\??)\\.)?([\\p{L}_][\\p{L}\\p{N}\\p{M}_]*\\??)(\\((?:[^()\\n]|\\([^()\\n]*\\))*\\))?\\s*()(\\{)",
+          "beginCaptures": {
+            "1": {
+              "patterns": [
+                {
+                  "include": "#item"
+                }
+              ]
+            },
+            "2": {
+              "name": "entity.name.namespace.oroboros"
+            },
+            "3": {
+              "name": "entity.name.function.notation.oroboros"
+            },
+            "4": {
+              "patterns": [
+                {
+                  "include": "#item"
+                }
+              ]
+            },
+            "5": {
+              "name": "punctuation.definition.string.begin.oroboros"
+            },
+            "6": {
+              "name": "punctuation.definition.string.begin.oroboros"
+            }
+          },
+          "end": "(\\})()",
+          "endCaptures": {
+            "1": {
+              "name": "punctuation.definition.string.end.oroboros"
+            },
+            "2": {
+              "name": "punctuation.definition.string.end.oroboros"
+            }
+          },
+          "contentName": "string.unquoted.notation.oroboros",
+          "patterns": [
+            {
+              "include": "#notation-braces"
+            }
+          ]
+        }
+      ]
+    },
+    "notation-braces": {
+      "begin": "\\{",
+      "end": "\\}",
+      "patterns": [
+        {
+          "include": "#notation-braces"
+        }
+      ]
     },
     "module": {
       "patterns": [
@@ -608,7 +772,7 @@
       ]
     },
     "header": {
-      "begin": "(?:(?<=\\.\\.)|(?<![\\p{L}\\p{N}\\p{M}_?.]))(fn|spec|lemma)(?![\\p{L}\\p{N}\\p{M}_?])\\s*(?:(\\x60[^\\x60\\n]*\\x60)|([\\p{L}_][\\p{L}\\p{N}\\p{M}_]*\\??))?",
+      "begin": "(?:(?<=\\.\\.)|(?<![\\p{L}\\p{N}\\p{M}_?.]))(fn|spec|lemma|notation(?=\\s+[\\p{L}_][\\p{L}\\p{N}\\p{M}_]*\\??\\())(?![\\p{L}\\p{N}\\p{M}_?])\\s*(?:(\\x60[^\\x60\\n]*\\x60)|([\\p{L}_][\\p{L}\\p{N}\\p{M}_]*\\??))?",
       "beginCaptures": {
         "1": {
           "name": "storage.type.function.oroboros"
@@ -1061,6 +1225,9 @@
         },
         {
           "include": "#use"
+        },
+        {
+          "include": "#notation"
         },
         {
           "include": "#module"

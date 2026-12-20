@@ -16,7 +16,7 @@ export const reserved = [
 export const contextual = [
   'where', 'ensure', 'invariant', 'pure', 'index', 'variadic', 'throws', 'inout', 'out', 'linear', 'as',
   'host', 'expr', 'stmt', 'call', 'stdcall', 'import', 'lib', 'checked', 'comma_ok', 'success',
-  'relevant', 'calls', 'ordered', 'kept', 'ctx', 'mod', 'record', 'with',
+  'relevant', 'calls', 'ordered', 'kept', 'ctx', 'mod', 'record', 'with', 'notation',
 ];
 
 // j.md §1.4, the model's data words (§2.12), and `NULL` among a C call's arguments.

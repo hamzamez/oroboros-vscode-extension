@@ -107,6 +107,27 @@ const inc = (...names) => names.map((x) => ({ include: `#${x}` }));
 // writes it for ```go (markdown-basics, `fenced_code_block_go`).
 export const FENCE_LANGUAGES = ['oro', 'oroboros'];
 
+// notationBlock is a notation's name, its arguments and its block after `before`, whose one group, where it has one, is code.
+function notationBlock(before, open, close, inner) {
+  const lead = before.startsWith('^') ? before : `${before}()`;
+  return {
+    // a construct's word is no notation's name
+    begin: `${lead}(?!(?:${alt([...W.reserved, 'record'])})${END})(?:(${ID})\\.)?(${ID})(\\((?:[^()\\n]|\\([^()\\n]*\\))*\\))?\\s*${open}`,
+    beginCaptures: {
+      1: { patterns: inc('item') },
+      2: n('entity.name.namespace'),
+      3: n('entity.name.function.notation'),
+      4: { patterns: inc('item') },
+      5: n('punctuation.definition.string.begin'),
+      6: n('punctuation.definition.string.begin'),
+    },
+    end: close,
+    endCaptures: { 1: n('punctuation.definition.string.end'), 2: n('punctuation.definition.string.end') },
+    contentName: 'string.unquoted.notation.oroboros',
+    patterns: inner,
+  };
+}
+
 export function markdownGrammar() {
   return {
     $schema: 'https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json',
@@ -311,14 +332,28 @@ export function grammar() {
 
     // ------------------------------------------------------------ items
     use: {
-      match: `${START}(use)\\s+(${ID}(?:/${ID})*)(?:\\s+(as)\\s+(${ID}))?`,
+      match: `${START}(use)\\s+(${ID}(?:/${ID})*)(?:\\s+(as)\\s+(${ID}))?(?:\\s*(\\()([^()\\n]*)(\\)))?`,
       captures: {
         1: n('keyword.control.import'),
         2: n('entity.name.namespace'),
         3: n('keyword.control.import'),
         4: n('entity.name.namespace'),
+        // the notations the file writes bare, `use grammar (peg)` (ADR 0258)
+        5: n(bracketScope['(']),
+        6: { patterns: [{ match: ID, name: 'entity.name.function.notation.oroboros' }, ...inc('operator')] },
+        7: n(bracketScope[')']),
       },
     },
+    // A NOTATION'S BLOCK IS TEXT (j.md §1.3, ADR 0251, 0258): `m.k(a) { w }`, its braces balanced, or `#ⁿ{ w }#ⁿ`. A grammar cannot look up which names are notations, and need not: `#{` begins nothing else, and
+    // a name with `{` after it, where a value is bound on a line of its own or just past `(`, `,` or `->`, is no construct's head, which stands after `if`, `loop` and the like (`loop k = start {`).
+    notation: {
+      patterns: [
+        notationBlock(START, r`(#+)(\{)`, r`(\})(\5)`, []),
+        notationBlock(r`(?:(?<=[(,])|(?<=[(,>]\s))`, r`()(\{)`, r`(\})()`, inc('notation-braces')),
+        notationBlock(`^(\\s*(?:pub\\s+)?${ID}\\s*:?=\\s*)`, r`()(\{)`, r`(\})()`, inc('notation-braces')),
+      ],
+    },
+    'notation-braces': { begin: r`\{`, end: r`\}`, patterns: inc('notation-braces') },
     module: {
       patterns: [
         {
@@ -335,7 +370,7 @@ export function grammar() {
       // A definition's, a λ's or an arrow's header (j.md §2.2, §2.4, §2.7). It ends at the
       // brace of its body, or where an arrow ends inside a list, or at a line that does not
       // continue it.
-      begin: `${START}(fn|spec|lemma)${END}\\s*(?:(${QUOTED})|(${ID}))?`,
+      begin: `${START}(fn|spec|lemma|notation(?=\\s+${ID}\\())${END}\\s*(?:(${QUOTED})|(${ID}))?`,
       beginCaptures: {
         1: n('storage.type.function'),
         2: n('entity.name.function'),
@@ -499,7 +534,7 @@ export function grammar() {
     // ------------------------------------------------------------ everything
     item: {
       patterns: inc(
-        'comment', 'bidi', 'string', 'use', 'module', 'set-declaration', 'repr', 'realize',
+        'comment', 'bidi', 'string', 'use', 'notation', 'module', 'set-declaration', 'repr', 'realize',
         'model-line', 'host', 'header', 'keyword', 'constant', 'quoted', 'tag', 'number',
         'member', 'builtin', 'name', 'operator',
       ),
